@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Loupe brand board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=block" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf7;--sunk:#f5f3f0;--fg:#1e1a16;--fg2:#59544f;--fg3:#837f7b;--ai:#d23f18;--hu:#00787d;
+--dbg:#100f0d;--dsurf:#181715;--dfg:#edebe7;--dfg2:#a6a4a0;--dfg3:#767471;--dai:#ee6a4a;--dhu:#50afb4;--canvas:#141311;--panel:#1d1c1a}
+*{box-sizing:border-box;margin:0}
+html,body{width:1600px;height:1000px;background:var(--canvas);overflow:hidden}
+body{font-family:Geist,system-ui,sans-serif;color:var(--fg)}
+.board{width:1600px;height:1000px;padding:36px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:24px}
+.p{position:relative;border-radius:16px;overflow:hidden;min-width:0;min-height:0}
+.n{position:absolute;left:20px;bottom:16px;font:400 11px/1 "Geist Mono",monospace;color:var(--fg3);font-variant-numeric:tabular-nums}
+.dk .n{color:var(--dfg3)}
+.l{position:absolute;right:20px;bottom:16px;font:400 11px/1 "Geist Mono",monospace;color:var(--fg3)}
+.dk .l{color:var(--dfg3)}
+.paper{background:var(--bg)}.dk{background:var(--panel)}.dk2{background:var(--dbg)}
+.mono{font-family:"Geist Mono",monospace;font-variant-numeric:tabular-nums}
+.ai{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--ai);background:color-mix(in oklab,var(--ai) 16%,transparent)}
+.hu{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--hu);background:color-mix(in oklab,var(--hu) 16%,transparent)}
+/* 1 cover */
+.cover{display:grid;place-items:center}
+.cover svg{width:300px;height:auto;display:block;margin-top:-12px}
+/* 2 browser */
+.b2{display:grid;place-items:center}
+.frame{width:420px;height:290px;background:var(--bg);border-radius:12px;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 0 0 1px rgba(255,255,255,.08);display:flex;flex-direction:column;margin-bottom:12px}
+.bar{height:36px;background:var(--sunk);border-bottom:1px solid rgba(30,26,22,.09);display:flex;align-items:center;padding:0 12px;gap:6px;flex:none}
+.bar i{width:9px;height:9px;border-radius:50%;background:rgba(30,26,22,.16)}
+.url{margin-left:14px;flex:1;height:22px;border-radius:6px;background:var(--bg);font:400 11px/22px "Geist Mono",monospace;color:var(--fg3);padding:0 10px}
+.doc{padding:22px 26px 0;font:400 16.5px/1.65 Newsreader,Georgia,serif;color:var(--fg);flex:1}
+.verdict{display:flex;align-items:baseline;gap:10px;padding:0 26px 18px;font:400 13px/1 Geist,sans-serif;color:var(--fg2)}
+.verdict b{font:600 28px/1 Geist,sans-serif;color:var(--ai);font-variant-numeric:tabular-nums}
+.verdict .t{width:100%}
+/* 3 terminal */
+.term{padding:130px 40px;font:400 14.5px/1.9 "Geist Mono",monospace;color:var(--dfg)}
+.term .d{color:var(--dfg3)}.term .pr{color:var(--dfg3)}
+.term .cur{display:inline-block;width:8px;height:16px;background:var(--dfg2);vertical-align:-3px;margin-left:2px}
+.dots{position:absolute;left:20px;top:18px;display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(237,235,231,.14)}
+/* 4 lens */
+.lens{--cx:240px;--cy:210px;--r:140px}
+.lt{position:absolute;left:36px;right:36px;top:150px;font:400 29px/1.5 Newsreader,Georgia,serif;letter-spacing:-.005em}
+.lt.base{color:var(--dfg);opacity:.22}
+.lt.top{color:var(--dfg);clip-path:circle(var(--r) at calc(var(--cx) - 36px) calc(var(--cy) - 150px))}
+.lt.top .ai{text-decoration-color:var(--dai);background:color-mix(in oklab,var(--dai) 22%,transparent)}
+.lt.top .hu{text-decoration-color:var(--dhu);background:color-mix(in oklab,var(--dhu) 22%,transparent)}
+.ring{position:absolute;left:calc(var(--cx) - var(--r));top:calc(var(--cy) - var(--r));width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;border:2.5px solid var(--dfg)}
+/* 5 construction */
+.cons svg{position:absolute;inset:0;width:100%;height:100%}
+.cons text{font:400 10.5px "Geist Mono",monospace;fill:var(--fg2)}
+/* 6 tagline */
+.tag{padding:0 44px}
+.tag h2{position:absolute;left:44px;top:112px;font:400 60px/1.02 Newsreader,Georgia,serif;letter-spacing:-.02em;color:var(--dfg)}
+.tag h2 span{display:block}
+.tag .sub{position:absolute;left:44px;top:262px;font:400 14px/1.5 Geist,sans-serif;color:var(--dfg2)}
+.sw{position:absolute;left:44px;right:44px;bottom:52px;display:flex;gap:10px}
+.sw div{flex:1}.sw i{display:block;height:64px;border-radius:8px;box-shadow:0 0 0 1px rgba(237,235,231,.1) inset}
+.sw span{display:block;margin-top:8px;font:400 10.5px/1.4 "Geist Mono",monospace;color:var(--dfg3)}
+.sw b{display:block;font:500 12px/1.4 Geist,sans-serif;color:var(--dfg2)}
+</style></head><body><div class="board">
+
+<section class="p paper cover"><svg viewBox="0 0 98 24"><circle cx="12" cy="12" r="8.25" fill="none" stroke="#1e1a16" stroke-width="1.75"/><rect x="7.5" y="10.75" width="9" height="2.5" rx="1.25" fill="#d23f18"/><path d="M41.46 18.38L30.56 18.38L30.56 1.34L33.16 1.34L33.16 16.01L41.46 16.01L41.46 18.38M48.44 18.67Q46.62 18.67 45.25 17.86Q43.88 17.04 43.14 15.53Q42.40 14.02 42.40 12Q42.40 9.96 43.14 8.47Q43.88 6.98 45.25 6.16Q46.62 5.33 48.44 5.33Q50.27 5.33 51.64 6.16Q53 6.98 53.75 8.47Q54.49 9.96 54.49 12Q54.49 14.02 53.75 15.53Q53 17.04 51.64 17.86Q50.27 18.67 48.44 18.67M48.44 16.46Q50.08 16.46 50.96 15.28Q51.85 14.09 51.85 12Q51.85 9.91 50.96 8.72Q50.08 7.54 48.44 7.54Q46.84 7.54 45.94 8.72Q45.04 9.91 45.04 12Q45.04 14.09 45.94 15.28Q46.84 16.46 48.44 16.46M61.02 18.67Q59.10 18.67 57.96 17.39Q56.82 16.10 56.82 13.82L56.82 5.62L59.36 5.62L59.36 13.18Q59.36 14.90 59.96 15.72Q60.56 16.54 61.79 16.54Q63.18 16.54 63.96 15.64Q64.74 14.74 64.74 13.10L64.74 5.62L67.28 5.62L67.28 18.38L64.91 18.38L64.88 16.32Q64.50 17.21 63.80 17.76Q62.72 18.67 61.02 18.67M73.19 21.98L70.64 21.98L70.64 5.62L73.04 5.62L73.09 7.56Q73.57 6.62 74.41 6.05Q75.52 5.33 76.96 5.33Q78.83 5.33 80.04 6.25Q81.25 7.18 81.84 8.69Q82.43 10.20 82.43 12Q82.43 13.80 81.84 15.31Q81.25 16.82 80.04 17.75Q78.83 18.67 76.96 18.67Q76 18.67 75.16 18.34Q74.32 18 73.74 17.38Q73.40 17.06 73.19 16.66L73.19 21.98M76.50 16.46Q78.04 16.46 78.91 15.29Q79.79 14.11 79.79 12Q79.79 9.89 78.91 8.71Q78.04 7.54 76.50 7.54Q75.49 7.54 74.75 8.03Q74 8.52 73.60 9.53Q73.19 10.54 73.19 12Q73.19 13.46 73.58 14.47Q73.98 15.48 74.74 15.97Q75.49 16.46 76.50 16.46M90.01 18.67Q88.14 18.67 86.78 17.86Q85.43 17.04 84.70 15.53Q83.96 14.02 83.96 12Q83.96 9.98 84.70 8.48Q85.43 6.98 86.77 6.16Q88.12 5.33 89.94 5.33Q91.67 5.33 92.99 6.13Q94.31 6.94 95.04 8.45Q95.77 9.96 95.77 12.10L95.77 12.74L86.60 12.74Q86.70 14.62 87.60 15.55Q88.50 16.49 90.04 16.49Q91.16 16.49 91.91 15.96Q92.65 15.43 92.94 14.54L95.58 14.71Q95.08 16.49 93.60 17.58Q92.12 18.67 90.01 18.67M86.60 10.82L93.08 10.82Q92.96 9.12 92.11 8.30Q91.26 7.49 89.94 7.49Q88.57 7.49 87.70 8.34Q86.82 9.19 86.60 10.82" fill="#1e1a16"/></svg><span class="n">01</span><span class="l">Loupe</span></section>
+
+<section class="p dk b2"><div class="frame"><div class="bar"><i></i><i></i><i></i><span class="url">127.0.0.1:7860</span></div>
+<div class="doc">The committee reviewed the proposal and concluded that <span class="ai">it is important to note</span> a <span class="ai">comprehensive</span> approach would <span class="ai">delve into</span> the <span class="ai">multifaceted</span> challenges. The second paragraph was <span class="hu">written on a train</span>, <span class="hu">mostly from memory</span>, and it shows.</div>
+<div class="verdict"><b>87%</b><span>Likely AI-written</span></div></div><span class="n">02</span></section>
+
+<section class="p dk2 term"><div class="dots"><i></i><i></i><i></i></div>
+<div><span class="pr">$</span> python web/server.py</div>
+<div class="d">loading detector-scope · ft-sae · logreg</div>
+<div class="d">device mps, weights cached</div>
+<div>Loupe on <span style="color:var(--dfg)">http://127.0.0.1:7860</span></div>
+<div><span class="pr">$</span><span class="cur"></span></div>
+<span class="n">03</span></section>
+
+<section class="p dk2 lens" id="lens"><div class="lt base">Every score is a sum of<br><span id="anc">named features. Each one</span><br>points at words you can<br>read, so the verdict<br>never arrives without<br>its reasons.</div>
+<div class="lt top">Every score is a sum of<br><span class="ai">named features</span>. Each one<br>points at <span class="hu">words you</span> can<br>read, so the verdict<br>never arrives without<br>its reasons.</div>
+<div class="ring"></div><span class="n">04</span></section>
+
+<section class="p paper cons"><svg viewBox="0 0 494 452">
+<defs><pattern id="g" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="#1e1a16" stroke-opacity=".08"/></pattern></defs>
+<g transform="translate(247 216)">
+<g transform="scale(10.5) translate(-12 -12)">
+<rect width="24" height="24" fill="url(#g)" transform="scale(1)" opacity="0"/>
+</g>
+<rect x="-126" y="-126" width="252" height="252" fill="none" stroke="#1e1a16" stroke-opacity=".28" stroke-width="1"/>
+<g stroke="#1e1a16" stroke-opacity=".1" stroke-width="1"><path d="M-115.5 -126V126M-126 -115.5H126"/><path d="M-105.0 -126V126M-126 -105.0H126"/><path d="M-94.5 -126V126M-126 -94.5H126"/><path d="M-84.0 -126V126M-126 -84.0H126"/><path d="M-73.5 -126V126M-126 -73.5H126"/><path d="M-63.0 -126V126M-126 -63.0H126"/><path d="M-52.5 -126V126M-126 -52.5H126"/><path d="M-42.0 -126V126M-126 -42.0H126"/><path d="M-31.5 -126V126M-126 -31.5H126"/><path d="M-21.0 -126V126M-126 -21.0H126"/><path d="M-10.5 -126V126M-126 -10.5H126"/><path d="M0.0 -126V126M-126 0.0H126"/><path d="M10.5 -126V126M-126 10.5H126"/><path d="M21.0 -126V126M-126 21.0H126"/><path d="M31.5 -126V126M-126 31.5H126"/><path d="M42.0 -126V126M-126 42.0H126"/><path d="M52.5 -126V126M-126 52.5H126"/><path d="M63.0 -126V126M-126 63.0H126"/><path d="M73.5 -126V126M-126 73.5H126"/><path d="M84.0 -126V126M-126 84.0H126"/><path d="M94.5 -126V126M-126 94.5H126"/><path d="M105.0 -126V126M-126 105.0H126"/><path d="M115.5 -126V126M-126 115.5H126"/></g>
+<path d="M-126 0H126M0 -126V126" stroke="#1e1a16" stroke-opacity=".3" stroke-dasharray="3 3"/>
+<g transform="scale(10.5) translate(-12 -12)"><circle cx="12" cy="12" r="8.25" fill="none" stroke="#1e1a16" stroke-width="1.75"/><rect x="7.5" y="10.75" width="9" height="2.5" rx="1.25" fill="#d23f18"/></g>
+<circle r="86.6" fill="none" stroke="#d23f18" stroke-width="1" stroke-dasharray="2 3"/>
+<path d="M0 0L-104 -104" stroke="#d23f18" stroke-width="1"/>
+<circle r="2" fill="#d23f18"/>
+<path d="M-47.25 36H47.25M-47.25 32V40M47.25 32V40" stroke="#d23f18" stroke-width="1" fill="none"/>
+<text x="-96" y="-110">r 8.25</text>
+<text x="0" y="52" text-anchor="middle">9 × 2.5</text>
+<text x="-126" y="-136">viewBox 24 × 24</text>
+<text x="126" y="-136" text-anchor="end">stroke 1.75</text>
+<text x="-126" y="146">ring: ink</text>
+<text x="126" y="146" text-anchor="end" style="fill:#d23f18">bar: token</text>
+</g></svg><span class="n">05</span></section>
+
+<section class="p dk tag"><h2><span>Read the</span><span>reasons</span></h2>
+<p class="sub">Evidence, not proof.</p>
+<div class="sw"><div><i style="background:#fbfaf7"></i><span><b>Paper</b>#fbfaf7</span></div><div><i style="background:#1e1a16"></i><span><b>Ink</b>#1e1a16</span></div><div><i style="background:#d23f18"></i><span><b>Vermilion</b>#d23f18</span></div><div><i style="background:#00787d"></i><span><b>Teal</b>#00787d</span></div><div><i style="background:#100f0d"></i><span><b>Night</b>#100f0d</span></div></div>
+<span class="n">06</span></section>
+</div>
+<script>
+// centre the lens on the anchor words so the board stays correct if fonts reflow
+document.fonts.ready.then(()=>{const p=document.getElementById('lens'),a=document.getElementById('anc').getBoundingClientRect(),b=p.getBoundingClientRect();
+p.style.setProperty('--cx',(a.left+a.width/2-b.left)+'px');p.style.setProperty('--cy',(a.top+a.height/2-b.top)+'px');document.body.dataset.ready=1});
+</script></body></html>

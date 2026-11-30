@@ -98,6 +98,18 @@ Using DetectorScope you can:
 * 🔁 **Convert your own black-box detector** into an auditable one by using our pipeline
 * 🎓 **Analyze LLM Outputs** so that you understand which models have which tendencies
 
+
+## Loupe: a web reader for DetectorScope
+
+This fork adds **Loupe** ([aryanm24.github.io/detectorscope](https://aryanm24.github.io/detectorscope/)):
+paste or drop a document (.txt, .md, .pdf, .docx), get the verdict, and see the
+named features behind it marked on the words, by sentence or by token. No
+account and no database; history stays in your browser.
+
+* `web/app/` — the static site (React, shadcn/ui), deployed to GitHub Pages by `.github/workflows/pages.yml`.
+* `space/` — the model host, a Hugging Face Space with a JSON API (`/detect`, `/models`). Deploy with `hf auth login` then `python space/deploy.py`.
+* `web/brand/` — logo, palette and brand board. `web/DESIGN.md` and `web/API.md` document the UI and the API.
+
 ## News
 
 * **[25 Oct 2026]** DetectorScope will appear at EMNLP 2026 in Budapest, Hungary!

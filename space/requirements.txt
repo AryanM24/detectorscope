@@ -1,0 +1,3 @@
+detectorscope @ git+https://github.com/AryanM24/detectorscope@gui
+pandas~=2.0
+pyyaml~=6.0

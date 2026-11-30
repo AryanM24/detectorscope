@@ -50,7 +50,11 @@ class HFExtractor:
       torch_dtype: str | None = None,
   ):
     self.tokenizer_only = tokenizer_only
-    self.device = "cuda" if torch.cuda.is_available() else "cpu"
+    self.device = (
+        "cuda" if torch.cuda.is_available()
+        else "mps" if torch.backends.mps.is_available()
+        else "cpu"
+    )
     self.tokenizer = transformers.AutoTokenizer.from_pretrained(model_path)
 
     # Ensure the tokenizer has a pad token for batching.
