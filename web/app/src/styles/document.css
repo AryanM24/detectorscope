@@ -1,0 +1,43 @@
+/* Document typography and the proof-mark signature (document only). */
+.doc {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.65;
+  max-width: 68ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+}
+.doc.is-stale { opacity: 0.5; }
+.doc.has-focus { color: var(--fg-3); }
+.doc.has-focus .mk { color: var(--fg); }
+
+.mk {
+  --side: var(--ai);
+  background-color: color-mix(in oklch, var(--side) calc(var(--a) * 100%), transparent);
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.mk.hu { --side: var(--hu); }
+/* Whole sentences cover a lot of text: shade them lighter than single words. */
+.doc[data-view="sentences"]:not(.has-focus) .mk { background-color: color-mix(in oklch, var(--side) calc(var(--a) * 55%), transparent); }
+.mk.u { box-shadow: inset 0 -2px 0 0 var(--side); }
+.mk.l1 { --a: 0.08; }
+.mk.l2 { --a: 0.123; }
+.mk.l3 { --a: 0.166; }
+.mk.l4 { --a: 0.209; }
+.mk.l5 { --a: 0.251; }
+.mk.l6 { --a: 0.294; }
+.mk.l7 { --a: 0.337; }
+.mk.l8 { --a: 0.38; }
+
+.editor {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+@keyframes meter-grow { from { transform: scaleX(0); } }
+.meter-fill { transform-origin: left; animation: meter-grow var(--duration-slow) var(--ease-smooth-out) both; }
+@media (prefers-reduced-motion: reduce) { .meter-fill { animation: none; } }

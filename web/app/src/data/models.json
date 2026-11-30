@@ -1,0 +1,5 @@
+[
+  { "repo": "liamdugan/detector-scope", "branches": [{ "revision": "main", "caption": "Detector Scope (ft-sae)", "heads": [{ "kind": "logreg", "tau": 0.85 }, { "kind": "xgboost", "tau": 0.85 }], "default": { "kind": "logreg", "tau": 0.85 } }] },
+  { "repo": "liamdugan/detector-scope-peer-review-gpt4o", "branches": [{ "revision": "main", "caption": "Peer reviews, GPT-4o", "heads": [{ "kind": "logreg", "tau": 0.85 }, { "kind": "xgboost", "tau": 0.85 }], "default": { "kind": "logreg", "tau": 0.85 } }] },
+  { "repo": "liamdugan/detector-scope-peer-review-llama", "branches": [{ "revision": "main", "caption": "Peer reviews, Llama", "heads": [{ "kind": "logreg", "tau": 0.85 }, { "kind": "xgboost", "tau": 0.85 }], "default": { "kind": "logreg", "tau": 0.85 } }] }
+]
