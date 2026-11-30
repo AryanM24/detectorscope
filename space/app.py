@@ -187,6 +187,8 @@ def detect(text: str, repo: str, revision: str, head: str, tau: float | None):
   if repo not in REPOS:
     raise gr.Error(f"Unknown detector {repo}")
   revision = revision or "main"
+  if revision not in REG.branches(repo):  # only the repo's own branches load
+    raise gr.Error(f"Unknown setting {revision}")
   det = REG.detector(repo, revision)
   d_kind, d_tau = REG.default(repo, revision)
   kind = head or d_kind
