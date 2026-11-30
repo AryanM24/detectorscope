@@ -55,3 +55,4 @@ requirements-lock.txt
 .cache/
 web/app/dist/
 web/app/node_modules/
+!web/app/src/lib/
