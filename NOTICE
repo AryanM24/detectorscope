@@ -1,0 +1,25 @@
+Loupe
+Copyright 2026 Aryan Mittal
+
+This product is a fork of DetectorScope
+(https://github.com/google-deepmind/detectorscope),
+Copyright 2026 Google LLC, licensed under the Apache License, Version 2.0.
+
+Files added by this fork:
+  web/                     the Loupe site, its design spec, API notes and brand
+  space/                   the Hugging Face Space that serves the detectors
+  assets/loupe/            screenshots
+  .github/                 workflows, issue and pull request templates
+  README.md, NOTICE, CHANGELOG.md, CITATION.cff, CODE_OF_CONDUCT.md,
+  SECURITY.md, .editorconfig
+
+Files changed by this fork:
+  detectorscope/model/extractor.py   selects Apple's MPS device when CUDA is absent
+  CONTRIBUTING.md                    rewritten for this fork
+  .gitignore                         ignores the site's build output and caches
+  DETECTORSCOPE.md                   the upstream README.md, renamed, unchanged
+                                     apart from a comment at the top
+
+The DetectorScope models are downloaded at run time from the Hugging Face
+Hub (huggingface.co/liamdugan) under their own terms. They are built on
+Gemma 2; see https://ai.google.dev/gemma/terms.

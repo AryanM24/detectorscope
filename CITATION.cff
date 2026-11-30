@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "Loupe is a reader for DetectorScope. If you use the detectors, please cite the paper."
+title: "Loupe: a web reader for DetectorScope"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/AryanM24/detectorscope"
+url: "https://aryanm24.github.io/detectorscope/"
+authors:
+  - name: "Aryan Mittal"
+preferred-citation:
+  type: conference-paper
+  title: "Building Auditable AI Text Detectors with Sparse Autoencoders"
+  authors:
+    - family-names: Dugan
+      given-names: Liam
+    - family-names: McDougall
+      given-names: Callum Stuart
+    - family-names: Denton
+      given-names: Matthew
+    - family-names: Pham
+      given-names: Philip
+    - family-names: Kaeser-Chen
+      given-names: Christine
+    - family-names: Callison-Burch
+      given-names: Chris
+  collection-title: "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing"
+  publisher:
+    name: "Association for Computational Linguistics"
+  conference:
+    name: "EMNLP 2026"
+    city: Budapest
+    country: HU
+  month: 10
+  year: 2026
+  start: 17640
+  end: 17689
+  isbn: "979-8-89176-459-0"
+  url: "https://aclanthology.org/2026.emnlp-main.762/"

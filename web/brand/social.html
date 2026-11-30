@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- GitHub social preview, 1280x640. Render: see web/brand/BRAND.md -->
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Geist; src: url(../app/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2); font-weight: 100 900; }
+  @font-face { font-family: Newsreader; src: url(../app/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2); font-weight: 200 800; }
+  html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+  body { background: oklch(0.985 0.004 85); color: oklch(0.22 0.01 70); font-family: Geist, system-ui, sans-serif; position: relative; }
+  .copy { position: absolute; left: 80px; top: 0; bottom: 0; width: 440px; display: flex; flex-direction: column; justify-content: center; }
+  .copy img { width: 196px; height: 48px; }
+  h1 { font-family: Newsreader, serif; font-weight: 500; font-size: 56px; line-height: 1.05; letter-spacing: -0.015em; margin: 40px 0 20px; text-wrap: balance; }
+  h1 span { background: linear-gradient(transparent 0 84%, oklch(0.58 0.19 35) 84% 92%, transparent 92%); }
+  p { font-size: 21px; line-height: 1.45; color: oklch(0.45 0.01 70); margin: 0; text-wrap: pretty; }
+  .meta { margin-top: 32px; font-size: 16px; color: oklch(0.6 0.008 70); font-feature-settings: "tnum"; }
+  .shot { position: absolute; left: 572px; top: 82px; width: 760px; border-radius: 16px; box-shadow: 0 0 0 1px oklch(0.22 0.01 70 / 0.1), 0 24px 64px -16px oklch(0.22 0.01 70 / 0.35); }
+</style>
+<div class="copy">
+  <img src="wordmark.svg" alt="Loupe">
+  <h1>An AI detector that shows its <span>reasons</span></h1>
+  <p>Every point of the score is a named feature you can find in the text.</p>
+  <div class="meta">Open source · No account · Built on DetectorScope</div>
+</div>
+<img class="shot" src="../../assets/loupe/screenshot.png" alt="">

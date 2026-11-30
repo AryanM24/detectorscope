@@ -1,25 +1,38 @@
-# How to Contribute
+# Contributing to Loupe
 
-## Contributor License Agreement
+Thanks for helping. Loupe is a small project, so the process is light.
 
-Contributions to this project must be accompanied by a Contributor License
-Agreement. You (or your employer) retain the copyright to your contribution,
-this simply gives us permission to use and redistribute your contributions as
-part of the project. Head over to <https://cla.developers.google.com/> to see
-your current agreements on file or to sign a new one.
+## What goes where
 
-You generally only need to submit a CLA once, so if you've already submitted one
-(even if it was for a different project), you probably don't need to do it
-again.
+- **The site or the Space** (`web/`, `space/`): open an issue or a pull request here.
+- **The detectors, the method or the library** (`detectorscope/`, `scripts/`, `demo/`):
+  those belong upstream at [google-deepmind/detectorscope](https://github.com/google-deepmind/detectorscope).
+  This fork keeps them as close to upstream as it can.
 
-## Code reviews
+## Setting up
 
-All submissions, including submissions by project members, require review. We
-use GitHub pull requests for this purpose. Consult
-[GitHub Help](https://help.github.com/articles/about-pull-requests/) for more
-information on using pull requests.
+```bash
+cd web/app && npm ci && npm run dev
+```
 
-## Community Guidelines
+Open `http://localhost:5173/detectorscope/?fixture` to work against a saved
+result without a model. To work on `space/`, see "Run it yourself" in the
+README; `python space/test_app.py` runs without a model.
 
-This project follows [Google's Open Source Community
-Guidelines](https://opensource.google/conduct/).
+## Before you open a pull request
+
+- `cd web/app && npm run build` passes (it type-checks too).
+- `python space/test_app.py` prints `ok`.
+- UI changes follow [web/DESIGN.md](web/DESIGN.md): the ink palette, the
+  vermilion and teal only for meaning, sentence case, no new fonts. Add a
+  screenshot to the pull request, in light and dark mode if it changes colours.
+- Keep pull requests to one change. Say what you checked by hand.
+
+## Licence
+
+By contributing you agree that your contribution is licensed under the
+[Apache License 2.0](LICENSE), the licence of this repository.
+
+## Conduct
+
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).

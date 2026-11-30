@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions about the detectors or the paper
+    url: https://github.com/google-deepmind/detectorscope/issues
+    about: The models and the method are maintained upstream by DetectorScope's authors.
+  - name: Security problem
+    url: https://github.com/AryanM24/detectorscope/security/advisories/new
+    about: Report vulnerabilities privately.

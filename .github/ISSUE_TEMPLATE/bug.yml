@@ -1,0 +1,21 @@
+name: Bug
+description: Something in Loupe doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead. Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser and device
+      placeholder: Safari 19, iPhone
+  - type: textarea
+    id: text
+    attributes:
+      label: Text or file, if relevant
+      description: Only if you're happy for it to be public. A Download JSON export is even better.

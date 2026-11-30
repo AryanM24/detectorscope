@@ -52,6 +52,7 @@ class HFExtractor:
     self.tokenizer_only = tokenizer_only
     self.device = (
         "cuda" if torch.cuda.is_available()
+        # Loupe fork: Apple MPS when CUDA is absent
         else "mps" if torch.backends.mps.is_available()
         else "cpu"
     )

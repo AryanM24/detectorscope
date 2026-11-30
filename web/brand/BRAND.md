@@ -24,6 +24,7 @@ Mark: 24x24 viewBox, ring `r=8.25`, stroke 1.75, bar `9 x 2.5` at `(7.5, 10.75)`
 | `favicon.svg` | Browser tab. Adapts to `prefers-color-scheme`. Heavier build: ring stroke 2.2 (r 8.1), bar 9.5 x 3 |
 | `wordmark.svg` | Mark plus "Loupe". Geist 500, -0.01em, converted to paths |
 | `app-icon.svg` | 1024 rounded square, paper ground, mark at 56% |
+| `social.html` / `social.png` | 1280x640 social preview (GitHub, link unfurls; copied to `web/app/public/og.png`). Needs `npm ci` in `web/app` for the fonts; render with headless Chrome: `--headless=new --allow-file-access-from-files --window-size=1280,640 --screenshot=social.png file://…/social.html` |
 
 **Clear space** equals the ring radius (8.25 units, about a third of the mark's width) on every side.
 **Minimum size** 16px for the mark, 16px mark height for the wordmark. Below 24px use `favicon.svg` geometry.
